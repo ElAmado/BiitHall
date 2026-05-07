@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biit Hall - Paseo Tecnológico | La Plata</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-magenta: #e91e63;
+            --magenta-glow: rgba(233, 30, 99, 0.5);
+            --dark-bg: #0a0b10;
+            --card-bg: #161b22;
+            --tech-green: #00ff88;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 11, 16, 0.85), rgba(10, 11, 16, 0.85)), 
+                        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 4rem; color: var(--primary-magenta); margin-bottom: 5px; text-shadow: 0 0 20px var(--magenta-glow); }
+        .location { font-weight: bold; margin-bottom: 20px; color: #a1a1aa; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+
+        .main-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .nav-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #30363d;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .nav-card:hover { border-color: var(--primary-magenta); transform: translateY(-5px); }
+        .nav-card h3 { font-family: 'Orbitron'; color: var(--primary-magenta); }
+
+        .section-box {
+            display: none;
+            background: #0d1117;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-magenta);
+            margin-top: 40px;
+        }
+
+        .section-box:target { display: block; }
+
+        .map-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            background: #1c2128;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .local-btn {
+            background: #30363d;
+            padding: 20px;
+            border: 1px solid #444;
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .local-btn:hover { background: var(--primary-magenta); color: black; font-weight: bold; }
+
+        .map-container {
+            position: relative;
+            max-width: 500px;
+            margin: 20px auto;
+            border: 2px solid #333;
+        }
+
+        .map-img { width: 100%; display: block; }
+
+        .local-marker {
+            position: absolute;
+            background: rgba(0, 255, 136, 0.4);
+            border: 1px solid var(--tech-green);
+            cursor: pointer;
+            transition: 0.3s;
+            top: 38%; right: 5%; width: 24%; height: 7%; 
+        }
+
+        .local-marker:hover { background: rgba(0, 255, 136, 0.7); box-shadow: 0 0 15px var(--tech-green); }
+
+        .info-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #1c2128;
+            border-radius: 10px;
+            border-left: 5px solid var(--tech-green);
+        }
+
+        /* DISEÑO PARA CONTACTO A LA DERECHA */
+        .info-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-box {
+            background: rgba(233, 30, 99, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px dashed var(--primary-magenta);
+            min-width: 200px;
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        input, select, .btn-confirm {
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background: #1c2128;
+            color: white;
+        }
+
+        .btn-confirm { background: var(--primary-magenta); color: black; font-weight: bold; border: none; cursor: pointer; }
+
+        .showcase-content { text-align: center; }
+        
+        /* ESTILO PARA IMAGEN DE STAND */
+        .stand-img { 
+            width: 100%; 
+            max-width: 500px; 
+            border-radius: 10px; 
+            margin: 20px 0; 
+            border: 1px solid #444;
+        }
+
+        footer { text-align: center; padding: 40px; color: #666; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="background: rgba(233, 30, 99, 0.1); color: var(--primary-magenta); padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-bottom: 10px;">Paseo Tecnológico</div>
+        <h1>Biit Hall</h1>
+        <p class="location">Calle 49 #565 (7 y 8) | La Plata</p>
+        <a href="#menu" class="btn-confirm" style="padding: 15px 40px; text-decoration: none;">Comenzar Recorrido</a>
+    </header>
+
+    <div class="container" id="menu">
+        <div class="main-nav">
+            <a href="#mapa" class="nav-card">
+                <h3>Locales</h3>
+                <p>Ubicación de locales.</p>
+            </a>
+            <a href="#booking" class="nav-card">
+                <h3>Booking</h3>
+                <p>Reservá Coworking y Cabinas de Streaming.</p>
+            </a>
+            <a href="#alquiler" class="nav-card">
+                <h3>Alquila tu Local</h3>
+                <p>Espacios permanentes disponibles.</p>
+            </a>
+            <a href="#biitflex" class="nav-card">
+                <h3>BiitFlex</h3>
+                <p>Stands para emprendedores.</p>
+            </a>
+        </div>
+
+        <div id="mapa" class="section-box">
+            <h2 style="font-family: 'Orbitron'; color: var(--primary-magenta);">Mapa Interactivo de Locales</h2>
+            <p>Seleccioná un local para ver su Showcase:</p>
+            <div class="map-layout">
+                <a href="#showcase-apple" class="local-btn"> Apple Store 49</a>
+                <a href="#showcase-havanna" class="local-btn">☕ Havanna</a>
+                <a href="#showcase-pc" class="local-btn">🎮 Pc Store</a>
+                <a href="#showcase-sound" class="local-btn">🔊 Sound Money</a>
+            </div>
+        </div>
+
+        <div id="booking" class="section-box">
+            <h2 style="font-family: 'Orbitron'; color: var(--primary-magenta); text-align: center;">Reserva tu espacio</h2>
+            <div class="booking-form">
+                <label>Seleccionar Servicio:</label>
+                <select>
+                    <option>Puesto de Coworking</option>
+                    <option>Cabina de Streaming</option>
+                </select>
+                <label>Fecha:</label>
+                <input type="date">
+                <label>Hora:</label>
+                <input type="time">
+                <button class="btn-confirm" onclick="alert('¡Reserva solicitada con éxito!')">Confirmar Disponibilidad</button>
+            </div>
+        </div>
+
+        <div id="alquiler" class="section-box">
+            <h2 style="font-family: 'Orbitron'; color: var(--primary-magenta); text-align: center;">Plano de Locales</h2>
+            <p style="text-align: center;">Presioná el local en <span style="color: var(--tech-green);">VERDE</span> para ver detalles:</p>
+            
+            <div class="map-container">
+                <img src="BiitHall.jpeg" class="map-img"> <div class="local-marker" onclick="document.getElementById('info-verde').style.display='block'"></div>
+            </div>
+
+            <div id="info-verde" class="info-panel">
+                <div class="info-flex">
+                    <div>
+                        <h3 style="color: var(--tech-green); margin-top: 0;">Local Disponible</h3>
+                        <p><strong>Nro. de local:</strong> 3</p>
+                        <p><strong>Medidas:</strong> 4.80m x 11.13m</p>
+                        <p><strong>Beneficios:</strong> 
+                            <br>✅ WiFi
+                            <br>✅ Seguridad privada 24hs
+                            <br>✅ Servicio de limpieza
+                            <br>✅ Apoyo y oportunidades para tu futuro
+                        </p>
+                    </div>
+                    <div class="contact-box">
+                        <h4 style="margin-top: 0; color: var(--primary-magenta);">Contactanos</h4>
+                        <p style="margin-bottom: 5px;">📞 +54 221 XXX XXXX</p>
+                        <p>📧 info@biithall.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="showcase-apple" class="section-box">
+            <div class="showcase-content">
+                <h2 style="font-family: 'Orbitron'; color: var(--primary-magenta);">Apple Store 49</h2>
+                <p>Especialistas en ecosistema Apple. iPhone, Mac y soporte técnico oficial.</p>
+                <h2 style="font-family: 'Orbitron'; color: var(--primary-magenta);">Productos disponibles</h2>
+                <p> iPhone 15 Pro, MacBook M3, AirPods Max.</p>
+                <a href="#mapa" class="btn-confirm" style="text-decoration: none; background: #333; color: white;">Volver al Mapa</a>
+            </div>
+        </div>
+
+        <div id="showcase-havanna" class="section-box">
+            <div class="showcase-content">
+                <h2 style="font-family: 'Orbitron'; color: var(--primary-magenta);">Havanna</h2>
+                <p>El café más emblemático del hub.</p>
+                <a href="#mapa" class="btn-confirm" style="text-decoration: none; background: #333; color: white;">Volver al Mapa</a>
+            </div>
+        </div>
+
+        <div id="showcase-pc" class="section-box">
+            <div class="showcase-content">
+                <h2 style="font-family: 'Orbitron'; color: var(--primary-magenta);">Pc Store</h2>
+                <p>Equipos Gamer y armado de PC a medida.</p>
+                <a href="#mapa" class="btn-confirm" style="text-decoration: none; background: #333; color: white;">Volver al Mapa</a>
+            </div>
+        </div>
+
+        <div id="showcase-sound" class="section-box">
+            <div class="showcase-content">
+                <h2 style="font-family: 'Orbitron'; color: var(--primary-magenta);">Sound Money</h2>
+                <p>Tecnología en audio.</p>
+                <a href="#mapa" class="btn-confirm" style="text-decoration: none; background: #333; color: white;">Volver al Mapa</a>
+            </div>
+        </div>
+
+        <div id="biitflex" class="section-box">
+            <h2 style="font-family: 'Orbitron'; color: var(--primary-magenta);">BiitFlex: Stands Ágiles</h2>
+            <div class="info-flex">
+                <div>
+                    <p>Alquiler por semana o mes para validación de productos. Incluye mobiliario básico y beneficios de BiitHall.</p>
+                    <img src="stand.png" alt="Imagen del Stand" class="stand-img">
+                </div>
+                <div class="contact-box">
+                    <h4 style="margin-top: 0; color: var(--primary-magenta);">Contactanos</h4>
+                    <p style="margin-bottom: 5px;">📞 +54 221 XXX XXXX</p>
+                    <p>📧 comercial@biithall.com</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Biit Hall | Hub de Innovación & Emprendedurismo | La Plata
+    </footer>
+
+</body>
+</html>
